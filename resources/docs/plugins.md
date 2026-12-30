@@ -44,7 +44,7 @@ The Security scanner reads each server's SSH, sudo and nginx access logs every f
 - counts failed SSH logins, failed sudo attempts and probes for files such as `/.env` or `/wp-login.php`, and shows the busiest addresses,
 - raises an alert when someone logs in over SSH from a new address, or from one that was failing to log in,
 - blocks an address you choose in the firewall and in nginx, so visitors behind Cloudflare are blocked too,
-- can install fail2ban, which bans addresses behind repeated SSH failures and probing, but never the address Swage connects from,
+- can install fail2ban, which bans addresses behind repeated SSH failures and probing, but never the address Swage connects from. Bans start at an hour and double each time an address comes back, so someone banned by mistake gets back in on their own, and you can unban an address from the panel,
 - lets you trust addresses or ranges, such as your office's, which are never counted, alerted on, blocked or banned by fail2ban, and which the [AI review](#ai-review) leaves out.
 
 Only counts are stored, never whole log lines. With Swage v1.3.3 or later, a server with open SSH login alerts gets a badge on its card on the servers page and on its **Plugins** tab. With Swage v1.3.16 or later, each new alert is also a [notification](/docs/notifications) to the server's owner and Managers. See the [plugin's README](https://github.com/Swage-Deploy/swage-plugin-security-scanner#readme) for what it looks for and its settings.
